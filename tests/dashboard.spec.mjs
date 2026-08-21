@@ -88,8 +88,14 @@ test("layer filtering and point detail work", async () => {
 
 test("monitor group and expanded camera are interactive", async () => {
   await withPage(async (page) => {
+    assert.equal(await page.locator("#mute-all").count(), 0);
+    assert.equal(await page.locator(".statusbar").count(), 0);
+    assert.equal(await page.locator("#system-summary").count(), 0);
+    assert.equal(await page.locator("#basemap-status").count(), 0);
+    assert.equal(await page.locator('[data-camera-group="all"] b').innerText(), "6");
     const group = page.locator('[data-camera-group="reservoir"]').first();
     await group.waitFor({ state: "visible" });
+    assert.equal(await group.locator("b").innerText(), "2");
     await group.click();
     const cards = page.locator(".monitor-card");
     assert.ok((await cards.count()) >= 1, "selected group should show cameras");

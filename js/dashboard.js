@@ -20,7 +20,6 @@ function renderDashboard() {
   renderTopics();
   renderLayers();
   renderRegions();
-  renderSummary();
   renderDetail();
 }
 
@@ -44,15 +43,6 @@ function renderRegions() {
   $("#region-strip").innerHTML = `<button data-region-id="all" class="${state.selectedRegionId ? "" : "active"}">团风全县<small>${points.length}</small></button>${regions.map((region) => `
     <button data-region-id="${region.id}" class="${state.selectedRegionId === region.id ? "active" : ""}">${region.name}<small>${points.filter((point) => point.regionId === region.id).length}</small></button>
   `).join("")}`;
-}
-
-function renderSummary() {
-  const visible = points.filter((point) => state.visibleLayerIds.includes(point.type));
-  const alarms = visible.filter((point) => ["warning", "alarm", "offline"].includes(point.status)).length;
-  $("#system-summary").innerHTML = `
-    <div class="summary-cell"><b>${visible.length}</b><small>可见设备</small></div>
-    <div class="summary-cell"><b>${alarms}</b><small>异常事件</small></div>`;
-  $("#online-count").textContent = points.filter((point) => point.status !== "offline").length;
 }
 
 function renderDetail() {
@@ -104,9 +94,6 @@ function resetView() {
 function updateBasemapStatus(status) {
   const normalized = status === "offline" ? "fallback" : status;
   state.basemapStatus = normalized;
-  const node = $("#basemap-status");
-  node.dataset.status = normalized;
-  node.querySelector("b").textContent = normalized === "online" ? "OpenStreetMap 在线底图" : normalized === "fallback" ? "离线示意底图" : "在线地图接入中";
 }
 
 function bindEvents() {
@@ -137,12 +124,6 @@ function bindEvents() {
     const button = event.target.closest("[data-camera-id]");
     if (button) monitoringController.openCamera(button.dataset.cameraId);
   });
-  $("#mute-all").addEventListener("click", (event) => {
-    const next = event.currentTarget.getAttribute("aria-pressed") !== "true";
-    monitoringController.setMuted(next);
-    event.currentTarget.setAttribute("aria-pressed", String(next));
-    event.currentTarget.textContent = next ? "静音播放" : "声音开启";
-  });
   $("#fullscreen-button").addEventListener("click", async () => {
     if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
     else await document.exitFullscreen?.();
@@ -163,7 +144,6 @@ function tick() {
   const time = now.toLocaleTimeString("zh-CN", { hour12: false });
   $("#clock-time").textContent = time;
   $("#clock-date").textContent = now.toLocaleDateString("zh-CN").replaceAll("/", "/");
-  $("#update-time").textContent = time;
   $("#camera-modal-time").textContent = time;
 }
 

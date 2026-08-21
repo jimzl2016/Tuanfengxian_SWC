@@ -1,0 +1,57 @@
+.layer-panel {
+  padding-bottom: 14px;
+}
+
+.region-strip {
+  width: max-content;
+  max-width: calc(100% - 360px);
+  justify-content: center;
+}
+
+.region-strip button {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+.monitoring-section {
+  height: 274px;
+}
+
+.monitor-heading {
+  grid-template-columns: auto 1fr;
+}
+
+.monitor-heading nav {
+  justify-self: end;
+  justify-content: flex-end;
+}
+
+.monitor-heading nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monitor-heading nav button b {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .12);
+  color: #83e4ec;
+  font: 11px Bahnschrift, Consolas, sans-serif;
+}
+
+.monitor-heading nav button.is-active b,
+.monitor-heading nav button:hover b {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+.monitor-grid {
+  height: 212px;
+}

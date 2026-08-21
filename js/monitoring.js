@@ -80,7 +80,10 @@ export function createMonitoringController({
 
   function renderTabs() {
     if (!tabs) return;
-    tabs.innerHTML = groups.map((id) => `<button class="monitor-tab${group === id ? " is-active" : ""}" type="button" data-camera-group="${escapeHtml(id)}" aria-pressed="${group === id}">${escapeHtml(GROUP_LABELS[id] ?? id)}</button>`).join("");
+    tabs.innerHTML = groups.map((id) => {
+      const count = id === "all" ? records.length : records.filter((camera) => cameraGroup(camera) === id).length;
+      return `<button class="monitor-tab${group === id ? " is-active" : ""}" type="button" data-camera-group="${escapeHtml(id)}" aria-pressed="${group === id}"><span>${escapeHtml(GROUP_LABELS[id] ?? id)}</span><b>${count}</b></button>`;
+    }).join("");
   }
 
   function renderCard(camera, index) {
