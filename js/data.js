@@ -81,6 +81,7 @@ export const cameras = Object.freeze(Array.from({ length: 8 }, (_, i) => ({
 })));
 
 export const topics = Object.freeze([
+  { id: "overview", name: "总览", layerIds: layers.map(({ id }) => id) },
   { id: "water", name: "水利工程", layerIds: ["reservoir", "embankment", "pump"] },
   { id: "flooding", name: "山洪预警", layerIds: ["flood", "reservoir", "emergency"] },
   { id: "forest", name: "森林防火", layerIds: ["fire", "emergency"] },
@@ -90,7 +91,7 @@ export const topics = Object.freeze([
 
 export function createInitialState() {
   return {
-    activeTopic: "water", selectedRegionId: null, selectedPointId: null,
+    activeTopic: "overview", selectedRegionId: null, selectedPointId: null,
     visibleLayerIds: layers.filter((item) => item.defaultVisible).map(({ id }) => id),
     cameraGroup: "all", expandedCameraId: null, basemapStatus: "loading",
   };

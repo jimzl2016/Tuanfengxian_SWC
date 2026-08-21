@@ -1,0 +1,18 @@
+.topic-nav button,
+.topic-nav a {
+  position: relative;
+  min-width: 104px;
+  height: 44px;
+  padding: 0 13px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #58bad2;
+  background: #087ca6;
+  color: #eaffff;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.topic-nav a:hover { background: #07a2d0; border-color: #b5f9ff; }

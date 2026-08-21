@@ -65,6 +65,12 @@ async function withPage(run, viewport = { width: 1920, height: 1080 }) {
 
 test("region selection and reset stay synchronized", async () => {
   await withPage(async (page) => {
+    const overview = page.locator('[data-topic-id="overview"]');
+    assert.match(await overview.getAttribute("class"), /active/);
+    const xueliang = page.locator('a[href="https://sk.hubeishui.cn/#/login"]');
+    assert.equal(await xueliang.count(), 1);
+    assert.equal(await xueliang.getAttribute("target"), "_blank");
+    assert.match(await xueliang.getAttribute("rel"), /noopener/);
     const region = page.locator('[data-region-id="linshanhe"]').last();
     await region.waitFor({ state: "visible" });
     await region.click();

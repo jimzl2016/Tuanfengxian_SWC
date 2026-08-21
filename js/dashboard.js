@@ -24,9 +24,10 @@ function renderDashboard() {
 }
 
 function renderTopics() {
-  $("#topic-nav").innerHTML = topics.map((topic) => `
-    <button data-topic-id="${topic.id}" class="${state.activeTopic === topic.id ? "active" : ""}" aria-pressed="${state.activeTopic === topic.id}">${topic.name}</button>
-  `).join("");
+  $("#topic-nav").innerHTML = topics.map((topic) => topic.id === "water"
+    ? `<a class="topic-link" href="https://sk.hubeishui.cn/#/login" target="_blank" rel="noopener noreferrer">雪亮工程</a>`
+    : `<button data-topic-id="${topic.id}" class="${state.activeTopic === topic.id ? "active" : ""}" aria-pressed="${state.activeTopic === topic.id}">${topic.name}</button>`
+  ).join("");
 }
 
 function renderLayers() {
