@@ -69,7 +69,6 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
   vectorLayer.addTo(tileLayer);
   labelLayer.addTo(tileLayer);
   tileLayer.addTo(map);
-  addBasemapTint(map);
 
   if (countyBoundary?.geometry?.coordinates?.[0]) addCountySpotlight(map, countyBoundary);
 
@@ -99,11 +98,12 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
 
   function renderPoints() {
     pointLayer.clearLayers(); markerById.clear();
-    points.filter(({ type }) => visibleLayerIds.has(type)).forEach((point) => {
+    points.filter(({ type }) => visibleLayerIds.has(type)).forEach((point, index) => {
+      const cameraType = point.cameraType || (index % 2 === 0 ? "bullet" : "dome");
       const marker = window.L.marker([point.lat, point.lng], {
         icon: window.L.divIcon({
           className: "facility-marker-shell", iconSize: [34, 42], iconAnchor: [17, 38],
-          html: `<button class="facility-marker status-${point.status}" data-point-id="${point.id}" data-point-type="${point.type}" aria-label="${point.name}"><i class="facility-pin" style="--pin:${pointColor(point.type)}"><span>${pointGlyph(point.type)}</span></i></button>`,
+          html: `<button class="facility-marker status-${point.status}" data-point-id="${point.id}" data-point-type="${point.type}" data-camera-type="${cameraType}" aria-label="${point.name}"><i class="facility-pin camera-${cameraType}" style="--pin:${pointColor(point.type)}"><span></span></i></button>`,
         }),
         keyboard: true,
       });
@@ -157,15 +157,6 @@ function regionStyle(id, selectedId) {
   };
 }
 
-function addBasemapTint(map) {
-  const pane = map.createPane("basemapTintPane");
-  pane.style.zIndex = 250;
-  pane.style.pointerEvents = "none";
-  const tint = document.createElement("div");
-  tint.className = "basemap-blue-tint";
-  pane.append(tint);
-}
-
 function statusLabel(status) {
   return ({ normal: "正常", warning: "预警", alarm: "告警", offline: "离线" })[status] || status;
 }
@@ -185,11 +176,8 @@ function addCountySpotlight(map, boundary) {
   const borderPane = map.createPane("countyBorderPane");
   borderPane.style.zIndex = 405;
   borderPane.style.pointerEvents = "none";
-  window.L.polygon([world, hole], { pane: "countyMaskPane", stroke: false, fillColor: "#d9e3e8", fillOpacity: .58, fillRule: "evenodd", interactive: false }).addTo(map);
+  window.L.polygon([world, hole], { pane: "countyMaskPane", stroke: false, fillColor: "#03182a", fillOpacity: .5, fillRule: "evenodd", interactive: false }).addTo(map);
   window.L.polyline([...hole, hole[0]], { pane: "countyBorderPane", className: "county-boundary-glow", color: "#007da8", weight: 5, opacity: .98, interactive: false }).addTo(map);
-  const bounds = window.L.latLngBounds(hole);
-  const labelPosition = [bounds.getNorth() + .016, bounds.getCenter().lng];
-  window.L.marker(labelPosition, { pane: "countyBorderPane", interactive: false, icon: window.L.divIcon({ className: "county-name-label", html: "<span>团风县</span><small>TUANFENG COUNTY</small>", iconSize: [150, 48], iconAnchor: [75, 24] }) }).addTo(map);
 }
 
 function pointColor(type) {

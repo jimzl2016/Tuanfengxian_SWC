@@ -71,7 +71,8 @@ test("region selection and reset stay synchronized", async () => {
     assert.equal(await xueliang.count(), 1);
     assert.equal(await xueliang.getAttribute("target"), "_blank");
     assert.match(await xueliang.getAttribute("rel"), /noopener/);
-    assert.equal(await page.locator(".basemap-blue-tint").count(), 1);
+    assert.equal(await page.locator(".basemap-blue-tint").count(), 0);
+    assert.equal(await page.locator(".county-name-label").count(), 0);
     assert.equal(await page.locator("#map").getAttribute("data-selected-region"), "");
     const region = page.locator('[data-region-id="linshanhe"]').last();
     await region.waitFor({ state: "visible" });
@@ -105,9 +106,9 @@ test("monitor group and expanded camera are interactive", async () => {
     assert.equal(await page.locator("#system-summary").count(), 0);
     assert.equal(await page.locator("#basemap-status").count(), 0);
     assert.equal(await page.locator('[data-camera-group="all"] b').innerText(), "6");
-    const group = page.locator('[data-camera-group="reservoir"]').first();
+    const group = page.locator('[data-camera-group="jushui"]').first();
     await group.waitFor({ state: "visible" });
-    assert.equal(await group.locator("b").innerText(), "2");
+    assert.equal(await group.locator("b").innerText(), "1");
     await group.click();
     const cards = page.locator(".monitor-card");
     assert.ok((await cards.count()) >= 1, "selected group should show cameras");

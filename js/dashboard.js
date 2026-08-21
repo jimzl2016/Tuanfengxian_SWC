@@ -1,6 +1,7 @@
 import { cameras, countyBoundary, createInitialState, layers, points, regions, topics } from "./data.js";
 import { createDashboardMap } from "./map.js";
 import { createMonitoringController } from "./monitoring.js";
+import { irrigationLayer, irrigationPoints } from "./feature-overrides.js";
 
 const $ = (selector) => document.querySelector(selector);
 const state = createInitialState();
@@ -8,7 +9,12 @@ let mapController;
 let monitoringController;
 
 const statusText = { normal: "运行正常", warning: "存在预警", alarm: "紧急告警", offline: "设备离线" };
-const typeName = Object.fromEntries(layers.map((item) => [item.id, item.name]));
+const typeName = Object.fromEntries([...layers, irrigationLayer].map((item) => [item.id, item.name]));
+const dashboardLayers = layers.some((item) => item.id === irrigationLayer.id) ? layers : [...layers, irrigationLayer];
+const dashboardPoints = [...points, ...irrigationPoints];
+const monitorGroups = ["jushui", "xiangshuitan", "longtanhe", "fengjiadun", "bahe", "wuguihe"];
+const monitorNames = ["举水监控", "响水潭水库", "龙潭河水库", "冯家墩泵站", "巴河监控", "五桂河监控"];
+const dashboardCameras = cameras.slice(0, 6).map((camera, index) => ({ ...camera, group: monitorGroups[index], name: monitorNames[index] }));
 const typeIcon = Object.fromEntries(layers.map((item) => [item.id, item.icon]));
 
 function setState(patch, render = true) {
@@ -24,16 +30,16 @@ function renderDashboard() {
 }
 
 function renderTopics() {
-  $("#topic-nav").innerHTML = topics.map((topic) => topic.id === "water"
+  $("#topic-nav").innerHTML = topics.filter((topic) => topic.id !== "weather").map((topic) => topic.id === "water"
     ? `<a class="topic-link" href="https://sk.hubeishui.cn/#/login" target="_blank" rel="noopener noreferrer">雪亮工程</a>`
     : `<button data-topic-id="${topic.id}" class="${state.activeTopic === topic.id ? "active" : ""}" aria-pressed="${state.activeTopic === topic.id}">${topic.name}</button>`
   ).join("");
 }
 
 function renderLayers() {
-  $("#layer-list").innerHTML = layers.map((layer) => {
+  $("#layer-list").innerHTML = dashboardLayers.map((layer) => {
     const enabled = state.visibleLayerIds.includes(layer.id);
-    const count = points.filter((point) => point.type === layer.id).length;
+    const count = dashboardPoints.filter((point) => point.type === layer.id).length;
     return `<button class="layer-toggle" data-layer-id="${layer.id}" aria-pressed="${enabled}" style="--layer-color:${layer.color}">
       <i class="layer-symbol">${layer.icon}</i><span>${layer.name}</span><b class="layer-count">${count}</b>
     </button>`;
@@ -151,13 +157,13 @@ function tick() {
 function start() {
   renderDashboard();
   mapController = createDashboardMap({
-    element: $("#map"), countyBoundary, regions, points,
+    element: $("#map"), countyBoundary, regions, points: dashboardPoints,
     onRegionSelect: selectRegion,
     onPointSelect: selectPoint,
     onBasemapStatus: updateBasemapStatus,
   });
   monitoringController = createMonitoringController({
-    cameras, grid: $("#monitor-grid"), tabs: $("#camera-groups"), modal: $("#camera-modal"),
+    cameras: dashboardCameras, grid: $("#monitor-grid"), tabs: $("#camera-groups"), modal: $("#camera-modal"),
     modalBody: $("#camera-modal-content"), modalTitle: $("#camera-modal-title"), modalClose: $("#camera-modal-close"),
     onCameraChange: ({ group, cameraId }) => { state.cameraGroup = group; state.expandedCameraId = cameraId; },
   });

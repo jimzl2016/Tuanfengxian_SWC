@@ -22,6 +22,7 @@ export const countyBoundary = Object.freeze({
 });
 
 export const layers = Object.freeze([
+  { id: "irrigation", name: "灌区", icon: "灌", color: "#17a6b8", defaultVisible: true },
   { id: "reservoir", name: "水库", icon: "库", color: "#0789d1", defaultVisible: true },
   { id: "embankment", name: "堤防", icon: "堤", color: "#8c63d7", defaultVisible: true },
   { id: "pump", name: "泵站", icon: "泵", color: "#00a782", defaultVisible: true },

@@ -33,6 +33,7 @@ for (const exportName of ["countyBoundary", "regions", "points", "layers", "came
 for (const pointType of ["reservoir", "embankment", "pump", "flood", "fire", "emergency"]) {
   assert.match(data, new RegExp(`['"]?${pointType}['"]?`));
 }
+assert.match(await readSource("js/feature-overrides.js"), /irrigation/);
 
 const mapSource = await readSource("js/map.js");
 assert.match(mapSource, /tianditu\.gov\.cn/);

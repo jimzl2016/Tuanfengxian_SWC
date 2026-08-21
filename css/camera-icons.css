@@ -1,0 +1,6 @@
+.facility-pin.camera-bullet span::before { content: ""; display: block; width: 17px; height: 9px; border: 2px solid #fff; border-radius: 2px; transform: rotate(45deg); }
+.facility-pin.camera-bullet span::after { content: ""; display: block; width: 7px; height: 2px; background: #fff; transform: translate(11px,-4px) rotate(45deg); }
+.facility-pin.camera-dome span::before { content: ""; display: block; width: 17px; height: 9px; border: 2px solid #fff; border-radius: 10px 10px 3px 3px; transform: rotate(45deg); }
+.facility-pin.camera-dome span::after { content: ""; display: block; width: 11px; height: 2px; background: #fff; transform: translate(8px,-4px) rotate(45deg); }
+.county-name-label { display: none !important; }
+.weather-icon,.environment>div:not(.clock){display:none!important}

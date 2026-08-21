@@ -1,4 +1,10 @@
 const GROUP_LABELS = Object.freeze({
+  jushui: "举水监控",
+  xiangshuitan: "响水潭水库",
+  longtanhe: "龙潭河水库",
+  fengjiadun: "冯家墩泵站",
+  bahe: "巴河监控",
+  wuguihe: "五桂河监控",
   all: "全部监控",
   reservoir: "水库",
   river: "河道",
