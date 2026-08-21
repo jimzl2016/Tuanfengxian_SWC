@@ -11,6 +11,13 @@
 
 /* Stronger 3D map plane: the dashboard controls remain flat and readable. */
 .map .leaflet-map-pane {
-  transform: perspective(900px) rotateX(12deg) scaleY(.88) translateY(-8px);
+  transform: perspective(900px) rotateX(14deg) scaleY(.84) translateY(-14px) !important;
+  transform-origin: 50% 100%;
+}
+
+.map .leaflet-tile-pane,
+.map .leaflet-overlay-pane,
+.map .leaflet-marker-pane,
+.map .leaflet-shadow-pane {
   transform-origin: 50% 100%;
 }
