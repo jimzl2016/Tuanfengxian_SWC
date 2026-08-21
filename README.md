@@ -11,7 +11,9 @@ node scripts/server.mjs --port 4188 --strictPort
 
 访问：`http://127.0.0.1:4188/`
 
-Leaflet 运行依赖已保存在项目内。在线地图瓦片需要网络；瓦片连续加载失败时，页面自动切换到本地示意底图，区域、点位和监控交互仍可使用。
+Leaflet 运行依赖已保存在项目内。在线地图使用天地图矢量底图和中文注记，需要网络及浏览器端 Token；瓦片连续加载失败时，页面自动切换到本地示意底图，区域、点位和监控交互仍可使用。
+
+首次配置时复制 `js/tianditu-config.example.js` 为 `js/tianditu-config.local.js`，并填写天地图浏览器端 Token。本地配置文件已加入 `.gitignore`，不会提交到 Git。浏览器端 Token 会随瓦片请求发送，正式使用时应在天地图控制台配置可用域名限制。
 
 ## 主要交互
 
@@ -34,7 +36,7 @@ npm.cmd run test:browser
 ## 地图与素材说明
 
 - 地图交互使用 Leaflet 1.9.4，许可证见 `vendor/leaflet/LICENSE`。
-- 在线底图来自 OpenStreetMap，并在地图中保留贡献者署名。公共瓦片仅用于低流量原型演示；正式部署应替换为满足授权、访问量和稳定性要求的商业或自建瓦片服务。
+- 在线底图来自天地图矢量图层 `vec_w` 和中文注记图层 `cva_w`，并在地图中保留数据署名。正式部署前应重新核对天地图服务条款、配额和域名白名单。
 - `water-01.mp4`：*White Water Payette River*，U.S. Geological Survey，Public Domain，来源 Internet Archive。
 - `water-02.mp4`：*Spillway waterfall - Maroondah Reservoir Park*，Alpha，CC BY-NC-SA 2.0，来源 Internet Archive。
 - `water-03.mp4`：*Relax At The River Lake CC BY Nature Clip*，NatureClip，CC BY 3.0，来源 Internet Archive。

@@ -35,7 +35,9 @@ for (const pointType of ["reservoir", "embankment", "pump", "flood", "fire", "em
 }
 
 const mapSource = await readSource("js/map.js");
-assert.match(mapSource, /tile\.openstreetmap\.org/);
+assert.match(mapSource, /tianditu\.gov\.cn/);
+assert.match(mapSource, /T=vec_w/);
+assert.match(mapSource, /T=cva_w/);
 assert.match(mapSource, /basemaperror/);
 assert.match(mapSource, /tuanfeng-fallback\.svg/);
 assert.match(mapSource, /L\.geoJSON/);

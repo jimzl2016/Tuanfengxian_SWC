@@ -44,21 +44,30 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
   map = window.L.map(element, { zoomControl: false, attributionControl: true, preferCanvas: true })
     .setView(COUNTY_VIEW.center, COUNTY_VIEW.zoom);
   window.L.control.zoom({ position: "topright" }).addTo(map);
-  tileLayer = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, crossOrigin: true,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  const token = window.TIANDITU_CONFIG?.token;
+  const subdomains = ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7"];
+  tileLayer = window.L.layerGroup();
+  const vectorLayer = window.L.tileLayer(`https://{s}.tianditu.gov.cn/DataServer?T=vec_w&x={x}&y={y}&l={z}&tk=${encodeURIComponent(token || "")}`, {
+    maxZoom: 18, subdomains, crossOrigin: true,
+    attribution: '&copy; <a href="https://www.tianditu.gov.cn/">天地图</a>',
+  });
+  const labelLayer = window.L.tileLayer(`https://{s}.tianditu.gov.cn/DataServer?T=cva_w&x={x}&y={y}&l={z}&tk=${encodeURIComponent(token || "")}`, {
+    maxZoom: 18, subdomains, crossOrigin: true,
   });
   loadingTimer = window.setTimeout(() => {
     if (!loadedTiles) setStatus("offline", "tile-timeout");
   }, 7000);
-  tileLayer.on("tileload", () => {
+  vectorLayer.on("tileload", () => {
     loadedTiles += 1;
     if (loadedTiles === 1) { window.clearTimeout(loadingTimer); setStatus("online"); }
   });
-  tileLayer.on("tileerror", () => {
+  vectorLayer.on("tileerror", () => {
     tileErrors += 1;
     if (tileErrors >= 4 && !loadedTiles) setStatus("offline", "tile-errors");
   });
+  labelLayer.on("tileerror", () => { tileErrors += 1; });
+  vectorLayer.addTo(tileLayer);
+  labelLayer.addTo(tileLayer);
   tileLayer.addTo(map);
 
   if (countyBoundary?.geometry?.coordinates?.[0]) addCountySpotlight(map, countyBoundary);
