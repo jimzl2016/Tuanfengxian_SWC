@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright";
+
+const PORT = 4188;
+const BASE_URL = `http://127.0.0.1:${PORT}`;
+let server;
+let browser;
+
+async function waitForServer(processHandle) {
+  let output = "";
+  processHandle.stdout.on("data", (chunk) => (output += chunk));
+  processHandle.stderr.on("data", (chunk) => (output += chunk));
+
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    if (processHandle.exitCode !== null) throw new Error(`Server exited early:\n${output}`);
+    try {
+      const response = await fetch(BASE_URL);
+      if (response.ok) return;
+    } catch {
+      // The process can take a moment to bind on slower Windows hosts.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`Server did not become ready:\n${output}`);
+}
+
+before(async () => {
+  server = spawn(process.execPath, ["scripts/server.mjs", "--port", String(PORT), "--strictPort"], {
+    cwd: new URL("..", import.meta.url),
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  await waitForServer(server);
+  try {
+    browser = await chromium.launch({ channel: "chrome", headless: true });
+  } catch {
+    browser = await chromium.launch({ headless: true });
+  }
+});
+
+after(async () => {
+  await browser?.close();
+  if (server && server.exitCode === null) {
+    server.kill();
+    await Promise.race([once(server, "exit"), new Promise((resolve) => setTimeout(resolve, 2000))]);
+  }
+});
+
+async function withPage(run, viewport = { width: 1920, height: 1080 }) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  try {
+    await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+    await page.locator("#map").waitFor({ state: "visible" });
+    await run(page);
+    assert.deepEqual(errors, [], `Unexpected page errors: ${errors.join("\n")}`);
+  } finally {
+    await page.close();
+  }
+}
+
+test("region selection and reset stay synchronized", async () => {
+  await withPage(async (page) => {
+    const region = page.locator('[data-region-id="linshanhe"]').last();
+    await region.waitFor({ state: "visible" });
+    await region.click();
+    assert.equal(await page.locator("#detail-drawer").getAttribute("data-open"), "true");
+    assert.match(await page.locator("#detail-title").innerText(), /淋山河/);
+    await page.locator("#reset-view").click();
+    assert.notEqual(await page.locator("#detail-drawer").getAttribute("data-open"), "true");
+  });
+});
+
+test("layer filtering and point detail work", async () => {
+  await withPage(async (page) => {
+    const control = page.locator('[data-layer-id="reservoir"]').first();
+    await control.waitFor({ state: "visible" });
+    const before = await page.locator('.facility-marker[data-point-type="reservoir"]').count();
+    assert.ok(before > 0, "reservoir markers should render initially");
+    await control.click();
+    assert.equal(await page.locator('.facility-marker[data-point-type="reservoir"]').count(), 0);
+  });
+});
+
+test("monitor group and expanded camera are interactive", async () => {
+  await withPage(async (page) => {
+    const group = page.locator('[data-camera-group="reservoir"]').first();
+    await group.waitFor({ state: "visible" });
+    await group.click();
+    const cards = page.locator(".monitor-card");
+    assert.ok((await cards.count()) >= 1, "selected group should show cameras");
+    await cards.first().click();
+    assert.equal(await page.locator("#camera-modal").getAttribute("data-open"), "true");
+    await page.locator("#camera-modal-close").click();
+    assert.notEqual(await page.locator("#camera-modal").getAttribute("data-open"), "true");
+  });
+});
+
+for (const viewport of [
+  { width: 1920, height: 1080 },
+  { width: 1536, height: 864 },
+]) {
+  test(`dashboard fits ${viewport.width}x${viewport.height}`, async () => {
+    await withPage(async (page) => {
+      const overflow = await page.evaluate(() => ({
+        x: document.documentElement.scrollWidth - innerWidth,
+        y: document.documentElement.scrollHeight - innerHeight,
+      }));
+      assert.ok(overflow.x <= 1 && overflow.y <= 1, `viewport overflow: ${JSON.stringify(overflow)}`);
+    }, viewport);
+  });
+}

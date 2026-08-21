@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07597c">
+  <title>团风智慧水利可视化平台</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/monitoring.css">
+</head>
+<body>
+  <main class="viewport-shell">
+    <section class="dashboard-stage" id="dashboard-stage" aria-label="团风智慧水利可视化平台">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><h1>团风智慧水利可视化平台</h1><p>TUANFENG SMART WATER COMMAND</p></div>
+        </div>
+        <nav class="topic-nav" id="topic-nav" aria-label="业务专题"></nav>
+        <div class="environment">
+          <span class="weather-icon" aria-hidden="true">☁</span>
+          <div><strong>多云&nbsp; 35°C</strong><small>空气质量 优</small></div>
+          <div class="clock"><strong id="clock-time">--:--:--</strong><small id="clock-date">----/--/--</small></div>
+          <button class="icon-button" id="fullscreen-button" title="全屏" aria-label="进入全屏">⛶</button>
+        </div>
+      </header>
+
+      <section class="map-workspace">
+        <div id="map" class="map" aria-label="团风县 GIS 地图"></div>
+        <div class="map-atmosphere" aria-hidden="true"></div>
+
+        <aside class="layer-panel glass-panel" id="layer-panel">
+          <div class="panel-heading"><span>图层控制</span><small>LAYERS</small></div>
+          <div class="system-summary" id="system-summary"></div>
+          <div class="layer-list" id="layer-list"></div>
+        </aside>
+
+        <div class="map-tools" aria-label="地图工具">
+          <button id="reset-view" title="返回全县">⌂</button>
+          <button id="zoom-in" title="放大">＋</button>
+          <button id="zoom-out" title="缩小">−</button>
+        </div>
+
+        <div class="map-status" id="basemap-status" data-status="loading">
+          <span></span><b>在线地图接入中</b>
+        </div>
+
+        <aside class="detail-drawer glass-panel" id="detail-drawer" data-open="false" aria-live="polite">
+          <button class="drawer-close" id="detail-close" aria-label="关闭详情">×</button>
+          <p class="drawer-eyebrow" id="detail-eyebrow">区域态势</p>
+          <h2 id="detail-title">未选择区域</h2>
+          <div id="detail-content"></div>
+        </aside>
+
+        <div class="legend" aria-label="状态图例">
+          <span><i class="normal"></i>正常</span><span><i class="warning"></i>预警</span><span><i class="danger"></i>告警</span>
+        </div>
+
+        <nav class="region-strip" id="region-strip" aria-label="乡镇快捷选择"></nav>
+      </section>
+
+      <section class="monitoring-section" aria-labelledby="monitor-title">
+        <div class="monitor-heading">
+          <div><span class="live-dot"></span><h2 id="monitor-title">实时监控</h2><small>LIVE MONITORING</small></div>
+          <nav id="camera-groups" aria-label="监控分组"></nav>
+          <button id="mute-all" class="monitor-tool" aria-pressed="true">静音播放</button>
+        </div>
+        <div class="monitor-grid" id="monitor-grid"></div>
+      </section>
+
+      <footer class="statusbar">
+        <span>数据更新时间 <b id="update-time">--:--:--</b></span>
+        <span>在线设备 <b id="online-count">--</b></span>
+        <span class="prototype-note">演示数据 · 非生产调度依据</span>
+      </footer>
+
+      <div class="camera-modal" id="camera-modal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="camera-modal-title">
+        <div class="camera-modal-frame">
+          <button id="camera-modal-close" aria-label="关闭监控画面">×</button>
+          <div class="camera-modal-header"><span class="live-dot"></span><h2 id="camera-modal-title">监控画面</h2><time id="camera-modal-time"></time></div>
+          <div id="camera-modal-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

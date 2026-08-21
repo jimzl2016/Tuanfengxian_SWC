@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">团风县离线示意底图</title><desc id="desc">包含水系、道路与乡镇标注的非测绘用途示意图</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c8d9e6" stroke-width="1"/></pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+  </defs>
+  <rect width="1600" height="760" fill="#edf3f8"/><rect width="1600" height="760" fill="url(#grid)" opacity=".45"/>
+  <path d="M90 690C270 566 385 620 505 514S745 492 836 366s210-72 280-178 225-84 420-31" fill="none" stroke="#7bd1ec" stroke-width="32" opacity=".9"/>
+  <path d="M-30 167C238 215 323 124 485 204s291 16 420 86 245 13 398-92 252-38 360-14" fill="none" stroke="#9adeef" stroke-width="10"/>
+  <path d="M135 620L390 470 618 525 814 356 1038 430 1292 214 1535 273" fill="none" stroke="#f0b36d" stroke-width="8"/>
+  <path d="M173 230L356 347 607 274 777 408 997 304 1234 519 1482 451" fill="none" stroke="#f6cf84" stroke-width="5"/>
+  <path d="M235 640L175 488 282 325 458 182 682 110 906 145 1117 96 1370 215 1447 425 1302 622 1046 681 818 633 576 695Z" fill="#dcebdc" stroke="#6fb3c8" stroke-width="4" stroke-dasharray="10 7" opacity=".76"/>
+  <g fill="#31566b" font-family="Microsoft YaHei, sans-serif" font-size="22" text-anchor="middle">
+    <text x="318" y="535">淋山河镇</text><text x="426" y="292">团风镇</text><text x="642" y="468">方高坪镇</text>
+    <text x="692" y="248">回龙山镇</text><text x="857" y="520">马曹庙镇</text><text x="1005" y="266">上巴河镇</text>
+    <text x="1114" y="142">杜皮乡</text><text x="1228" y="336">贾庙乡</text><text x="1239" y="537">总路咀镇</text><text x="1366" y="249">但店镇</text>
+  </g>
+  <g opacity=".72" filter="url(#soft)" fill="#8fc9a5"><circle cx="505" cy="179" r="65"/><circle cx="1070" cy="560" r="78"/><circle cx="1260" cy="160" r="57"/></g>
+  <g transform="translate(1280 680)"><rect width="278" height="48" rx="4" fill="#173f57" opacity=".88"/><text x="139" y="31" fill="white" font-size="20" text-anchor="middle" font-family="Microsoft YaHei, sans-serif">离线示意底图 · 非测绘用途</text></g>
+</svg>

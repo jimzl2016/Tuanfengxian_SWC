@@ -1,0 +1,15 @@
+{
+  "name": "tuanfeng-gis-dashboard-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/server.mjs --port 4188 --strictPort",
+    "test": "npm run test:source && npm run test:browser",
+    "test:source": "node tests/source-check.mjs",
+    "test:browser": "node --test tests/dashboard.spec.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
