@@ -13,6 +13,7 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
   fallback.setAttribute("aria-label", "团风县离线示意底图");
   fallback.hidden = true;
   element.prepend(fallback);
+  element.dataset.selectedRegion = "";
 
   let destroyed = false;
   let map = null;
@@ -68,6 +69,7 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
   vectorLayer.addTo(tileLayer);
   labelLayer.addTo(tileLayer);
   tileLayer.addTo(map);
+  addBasemapTint(map);
 
   if (countyBoundary?.geometry?.coordinates?.[0]) addCountySpotlight(map, countyBoundary);
 
@@ -81,7 +83,9 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
       polygonById.set(region.id, layer);
       layer.bindTooltip(`<strong>${region.name}</strong><br>设施 ${region.stats.facilities} · 告警 ${region.stats.warnings}`, { sticky: true });
       layer.on({
-        mouseover: () => layer.setStyle({ weight: 3, fillOpacity: .27 }),
+        mouseover: () => {
+          if (region.id === selectedRegionId) layer.setStyle({ weight: 4, fillOpacity: .38 });
+        },
         mouseout: () => layer.setStyle(regionStyle(region.id, selectedRegionId)),
         click: () => onRegionSelect?.(region.id),
       });
@@ -113,12 +117,17 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
     setVisibleLayers(ids) { visibleLayerIds = new Set(ids); renderPoints(); },
     focusRegion(id) {
       selectedRegionId = id || null;
+      element.dataset.selectedRegion = selectedRegionId || "";
       regionLayer.setStyle((feature) => regionStyle(feature.properties.id, selectedRegionId));
       if (!id) return this.resetView();
       const layer = polygonById.get(id); if (layer) map.flyToBounds(layer.getBounds(), { padding: [90, 90], maxZoom: 12, duration: .75 });
     },
     focusPoint(id) {
       const marker = markerById.get(id); if (!marker) return;
+      const point = points.find((item) => item.id === id);
+      selectedRegionId = point?.regionId || null;
+      element.dataset.selectedRegion = selectedRegionId || "";
+      regionLayer.setStyle((feature) => regionStyle(feature.properties.id, selectedRegionId));
       map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 13), { duration: .7 });
       marker.openTooltip();
     },
@@ -126,6 +135,7 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
     zoomOut() { map.zoomOut(); },
     resetView() {
       selectedRegionId = null;
+      element.dataset.selectedRegion = "";
       regionLayer.setStyle((feature) => regionStyle(feature.properties.id, null));
       map.flyToBounds(regionLayer.getBounds(), { padding: [30, 30], duration: .75 });
     },
@@ -138,7 +148,22 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
 
 function regionStyle(id, selectedId) {
   const selected = id === selectedId;
-  return { color: selected ? "#f06a3d" : "#178bc1", weight: selected ? 3 : 1.5, fillColor: selected ? "#f29254" : "#60b9da", fillOpacity: selected ? .34 : .09 };
+  return {
+    color: selected ? "#35d8ff" : "transparent",
+    weight: selected ? 4 : 0,
+    opacity: selected ? 1 : 0,
+    fillColor: "#0b9ed0",
+    fillOpacity: selected ? .30 : 0,
+  };
+}
+
+function addBasemapTint(map) {
+  const pane = map.createPane("basemapTintPane");
+  pane.style.zIndex = 250;
+  pane.style.pointerEvents = "none";
+  const tint = document.createElement("div");
+  tint.className = "basemap-blue-tint";
+  pane.append(tint);
 }
 
 function statusLabel(status) {

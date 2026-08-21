@@ -71,12 +71,16 @@ test("region selection and reset stay synchronized", async () => {
     assert.equal(await xueliang.count(), 1);
     assert.equal(await xueliang.getAttribute("target"), "_blank");
     assert.match(await xueliang.getAttribute("rel"), /noopener/);
+    assert.equal(await page.locator(".basemap-blue-tint").count(), 1);
+    assert.equal(await page.locator("#map").getAttribute("data-selected-region"), "");
     const region = page.locator('[data-region-id="linshanhe"]').last();
     await region.waitFor({ state: "visible" });
     await region.click();
+    assert.equal(await page.locator("#map").getAttribute("data-selected-region"), "linshanhe");
     assert.equal(await page.locator("#detail-drawer").getAttribute("data-open"), "true");
     assert.match(await page.locator("#detail-title").innerText(), /淋山河/);
     await page.locator("#reset-view").click();
+    assert.equal(await page.locator("#map").getAttribute("data-selected-region"), "");
     assert.notEqual(await page.locator("#detail-drawer").getAttribute("data-open"), "true");
   });
 });

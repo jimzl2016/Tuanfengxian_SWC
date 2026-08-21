@@ -1,0 +1,10 @@
+.basemap-blue-tint {
+  position: absolute;
+  inset: -100vh -100vw;
+  background: rgba(3, 24, 42, .5);
+  pointer-events: none;
+}
+
+.leaflet-overlay-pane path {
+  transition: fill-opacity .24s ease, stroke-opacity .24s ease, stroke-width .24s ease;
+}
