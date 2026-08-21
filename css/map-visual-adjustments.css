@@ -8,3 +8,9 @@
 .leaflet-overlay-pane path {
   transition: fill-opacity .24s ease, stroke-opacity .24s ease, stroke-width .24s ease;
 }
+
+/* Stronger 3D map plane: the dashboard controls remain flat and readable. */
+.map .leaflet-map-pane {
+  transform: perspective(900px) rotateX(12deg) scaleY(.88) translateY(-8px);
+  transform-origin: 50% 100%;
+}
