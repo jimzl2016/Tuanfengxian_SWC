@@ -103,6 +103,7 @@ test("monitor group and expanded camera are interactive", async () => {
 for (const viewport of [
   { width: 1920, height: 1080 },
   { width: 1536, height: 864 },
+  { width: 1620, height: 1337 },
 ]) {
   test(`dashboard fits ${viewport.width}x${viewport.height}`, async () => {
     await withPage(async (page) => {
@@ -111,6 +112,10 @@ for (const viewport of [
         y: document.documentElement.scrollHeight - innerHeight,
       }));
       assert.ok(overflow.x <= 1 && overflow.y <= 1, `viewport overflow: ${JSON.stringify(overflow)}`);
+      const stage = await page.locator("#dashboard-stage").boundingBox();
+      assert.ok(stage, "dashboard stage should be visible");
+      const centerDelta = Math.abs(stage.x + stage.width / 2 - viewport.width / 2);
+      assert.ok(centerDelta <= 1, `dashboard is not horizontally centered: ${centerDelta}px`);
     }, viewport);
   });
 }
