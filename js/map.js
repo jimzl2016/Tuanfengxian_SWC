@@ -43,7 +43,6 @@ export function createDashboardMap({ element, countyBoundary, regions, points, o
 
   map = window.L.map(element, { zoomControl: false, attributionControl: true, preferCanvas: true })
     .setView(COUNTY_VIEW.center, COUNTY_VIEW.zoom);
-  window.L.control.zoom({ position: "topright" }).addTo(map);
   const token = window.TIANDITU_CONFIG?.token;
   const subdomains = ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7"];
   tileLayer = window.L.layerGroup();

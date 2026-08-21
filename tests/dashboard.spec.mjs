@@ -77,6 +77,8 @@ test("region selection and reset stay synchronized", async () => {
 
 test("layer filtering and point detail work", async () => {
   await withPage(async (page) => {
+    assert.equal(await page.locator(".leaflet-control-zoom").count(), 0);
+    assert.equal(await page.locator(".legend").count(), 0);
     const control = page.locator('[data-layer-id="reservoir"]').first();
     await control.waitFor({ state: "visible" });
     const before = await page.locator('.facility-marker[data-point-type="reservoir"]').count();
