@@ -27,7 +27,7 @@ assert.match(css, /--design-height\s*:\s*1080/);
 assert.match(css, /prefers-reduced-motion\s*:\s*reduce/);
 
 const data = await readSource("js/data.js");
-for (const exportName of ["regions", "points", "layers", "cameras", "createInitialState"]) {
+for (const exportName of ["countyBoundary", "regions", "points", "layers", "cameras", "createInitialState"]) {
   assert.match(data, new RegExp(`export\\s+(?:const|function)\\s+${exportName}\\b`));
 }
 for (const pointType of ["reservoir", "embankment", "pump", "flood", "fire", "emergency"]) {
@@ -39,5 +39,6 @@ assert.match(mapSource, /tile\.openstreetmap\.org/);
 assert.match(mapSource, /basemaperror/);
 assert.match(mapSource, /tuanfeng-fallback\.svg/);
 assert.match(mapSource, /L\.geoJSON/);
+assert.match(mapSource, /county-boundary-glow/);
 
 console.log("Source contracts passed.");

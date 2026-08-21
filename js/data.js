@@ -7,6 +7,20 @@ const polygon = (lng, lat, dx = 0.055, dy = 0.038) => ({
   ]] },
 });
 
+// Demonstration outline used to visually isolate Tuanfeng County on the basemap.
+export const countyBoundary = Object.freeze({
+  type: "Feature",
+  properties: { id: "tuanfeng-county", name: "团风县" },
+  geometry: { type: "Polygon", coordinates: [[
+    [114.755, 30.535], [114.790, 30.505], [114.855, 30.510],
+    [114.920, 30.530], [114.995, 30.520], [115.075, 30.545],
+    [115.155, 30.585], [115.185, 30.645], [115.175, 30.720],
+    [115.145, 30.775], [115.080, 30.800], [115.010, 30.795],
+    [114.940, 30.785], [114.875, 30.755], [114.825, 30.710],
+    [114.785, 30.650], [114.760, 30.585], [114.755, 30.535],
+  ]] },
+});
+
 export const layers = Object.freeze([
   { id: "reservoir", name: "水库", icon: "库", color: "#0789d1", defaultVisible: true },
   { id: "embankment", name: "堤防", icon: "堤", color: "#8c63d7", defaultVisible: true },

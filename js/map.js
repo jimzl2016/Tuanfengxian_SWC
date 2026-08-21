@@ -5,7 +5,7 @@ function dispatchBasemapError(element, detail) {
   element.dispatchEvent(new CustomEvent("basemaperror", { bubbles: true, detail }));
 }
 
-export function createDashboardMap({ element, regions, points, onRegionSelect, onPointSelect, onBasemapStatus }) {
+export function createDashboardMap({ element, countyBoundary, regions, points, onRegionSelect, onPointSelect, onBasemapStatus }) {
   if (!element) throw new Error("Map element is required");
   const fallback = document.createElement("div");
   fallback.className = "map-fallback offline-map";
@@ -60,6 +60,8 @@ export function createDashboardMap({ element, regions, points, onRegionSelect, o
     if (tileErrors >= 4 && !loadedTiles) setStatus("offline", "tile-errors");
   });
   tileLayer.addTo(map);
+
+  if (countyBoundary?.geometry?.coordinates?.[0]) addCountySpotlight(map, countyBoundary);
 
   const allFeatures = regions.map((region) => ({
     ...region.geojson, properties: { ...(region.geojson.properties || {}), id: region.id, name: region.name },
@@ -139,6 +141,22 @@ function addMotionOverlays(map) {
   const pane = map.createPane("motionPane"); pane.style.zIndex = 390; pane.style.pointerEvents = "none";
   window.L.polyline([[30.53, 114.78], [30.59, 114.88], [30.64, 114.98], [30.71, 115.16]], { pane: "motionPane", className: "water-flow water-flow-line", color: "#22b6de", weight: 4, opacity: .7 }).addTo(map);
   window.L.polyline([[30.56, 114.79], [30.62, 114.94], [30.69, 115.13]], { pane: "motionPane", className: "patrol-route", color: "#ffc14d", weight: 2, opacity: .8, dashArray: "3 12" }).addTo(map);
+}
+
+function addCountySpotlight(map, boundary) {
+  const hole = boundary.geometry.coordinates[0].map(([lng, lat]) => [lat, lng]);
+  const world = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+  const maskPane = map.createPane("countyMaskPane");
+  maskPane.style.zIndex = 340;
+  maskPane.style.pointerEvents = "none";
+  const borderPane = map.createPane("countyBorderPane");
+  borderPane.style.zIndex = 405;
+  borderPane.style.pointerEvents = "none";
+  window.L.polygon([world, hole], { pane: "countyMaskPane", stroke: false, fillColor: "#d9e3e8", fillOpacity: .58, fillRule: "evenodd", interactive: false }).addTo(map);
+  window.L.polyline([...hole, hole[0]], { pane: "countyBorderPane", className: "county-boundary-glow", color: "#007da8", weight: 5, opacity: .98, interactive: false }).addTo(map);
+  const bounds = window.L.latLngBounds(hole);
+  const labelPosition = [bounds.getNorth() + .016, bounds.getCenter().lng];
+  window.L.marker(labelPosition, { pane: "countyBorderPane", interactive: false, icon: window.L.divIcon({ className: "county-name-label", html: "<span>团风县</span><small>TUANFENG COUNTY</small>", iconSize: [150, 48], iconAnchor: [75, 24] }) }).addTo(map);
 }
 
 function pointColor(type) {

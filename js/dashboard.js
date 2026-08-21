@@ -1,4 +1,4 @@
-import { cameras, createInitialState, layers, points, regions, topics } from "./data.js";
+import { cameras, countyBoundary, createInitialState, layers, points, regions, topics } from "./data.js";
 import { createDashboardMap } from "./map.js";
 import { createMonitoringController } from "./monitoring.js";
 
@@ -170,7 +170,7 @@ function tick() {
 function start() {
   renderDashboard();
   mapController = createDashboardMap({
-    element: $("#map"), regions, points,
+    element: $("#map"), countyBoundary, regions, points,
     onRegionSelect: selectRegion,
     onPointSelect: selectPoint,
     onBasemapStatus: updateBasemapStatus,
