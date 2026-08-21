@@ -155,6 +155,8 @@ function tick() {
 }
 
 function start() {
+  const brandTitle = document.querySelector(".brand h1");
+  if (brandTitle) brandTitle.textContent = "团风县智慧水利可视化平台";
   renderDashboard();
   mapController = createDashboardMap({
     element: $("#map"), countyBoundary, regions, points: dashboardPoints,

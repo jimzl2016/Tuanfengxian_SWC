@@ -71,6 +71,7 @@ test("region selection and reset stay synchronized", async () => {
     assert.equal(await xueliang.count(), 1);
     assert.equal(await xueliang.getAttribute("target"), "_blank");
     assert.match(await xueliang.getAttribute("rel"), /noopener/);
+    assert.equal(await page.locator(".meeting-button").innerText(), "视频会议");
     assert.equal(await page.locator(".basemap-blue-tint").count(), 0);
     assert.equal(await page.locator(".county-name-label").count(), 0);
     assert.equal(await page.locator("#map").getAttribute("data-selected-region"), "");

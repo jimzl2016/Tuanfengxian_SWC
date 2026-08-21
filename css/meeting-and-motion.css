@@ -1,0 +1,2 @@
+.meeting-button{position:absolute;right:442px;top:19px;z-index:2;min-width:104px;height:44px;border:1px solid #58bad2;background:#087ca6;color:#eaffff;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);font-weight:700;cursor:pointer}.meeting-button:hover{background:#07a2d0;border-color:#b5f9ff}.clock{width:150px}.clock strong,.clock small{white-space:nowrap;font-variant-numeric:tabular-nums}.facility-pin:after{display:none}.map .leaflet-map-pane{transform:perspective(1300px) rotateX(5deg) scaleY(.97);transform-origin:50% 100%}
+.meeting-button{right:456px}
